@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lonely - Portfolio</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: white;
+
+        }
+
+
+        p {
+            /* justify-content: space-around; */
+            padding-left: 5px;
+        }
+
+        h1 {
+            /* justify-content: space-around; */
+            /* padding-left:20px ; */
+            text-decoration: underline red;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            position: sticky top;
+            justify-content: space-between;
+            align-items: center;
+            background: #333;
+            padding: 15px 30px;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 29px;
+            font-weight: bold;
+
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            position: sticky;
+            top: 0;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #f0a500;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('https://www.bing.com/th/id/OIP.GwG0AndUmNftBQ4jF1J_bwHaFj?w=193&h=145&c=8&rs=1&qlt=90&o=6&pid=ImgAns&rm=2') no-repeat center center/cover;
+            height: 100vh;
+            position: relative;
+        }
+
+        .hero .intro {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #fff;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-decoration: none;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+        }
+
+
+        .about {
+            margin-left: 70px;
+            /* flex: 2 1 500px; */
+            /* padding: 20px; */
+        }
+
+        .about h2 {
+            font-size: 2rem;
+            text-decoration: underline red;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .about .subtitle {
+            /* font-style: bold; */
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .about h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #444;
+        }
+
+        .about p {
+            margin-bottom: 15px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            max-width: 1100px;
+            margin-left: 70px;
+            gap: 40px;
+            padding-top: 40px;
+        }
+
+        .ui-ux {
+            flex: 2 1 500px;
+            padding: 20px;
+        }
+
+        .about-img {
+            flex: 1 1 300px;
+            padding-top: 40px;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        /* Info Grid */
+        .info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px 20px;
+            margin: 20px 0;
+        }
+
+        .info div {
+            font-size: 0.95rem;
+            color: #333;
+        }
+
+        .info b {
+            color: #000;
+        }
+
+        /* Description paragraph */
+        .about .description {
+            margin-top: 20px;
+            color: #555;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .skills {
+
+            margin-left: 50px;
+            margin-right: 50px;
+        }
+
+        .skills h2 {
+            text-align: left;
+            margin-bottom: 10px;
+            text-decoration: underline red;
+        }
+
+        .skills p {
+            text-align: c;
+            margin-bottom: 20px;
+            color: grey;
+        }
+
+        .skill {
+            margin-bottom: 15px;
+        }
+
+        .skill span {
+            display: block;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        .skill-container {
+            display: grid;
+            grid-template-columns: auto auto;
+            gap: 100px;
+        }
+
+        .progress {
+            background: rgb(243, 209, 209);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: rgb(84, 226, 84);
+            color: whitesmoke;
+            text-align: right;
+            padding: 5px;
+            height: 25px;
+            border-radius: 5px;
+            font-size: 14px;
+
+        }
+
+
+        .resume {
+            margin-left: 50px;
+            margin-right: 50px;
+            /* padding-left: 10px; */
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            margin-top: 60px;
+            justify-content: space-around;
+        }
+
+        .resume span {
+            text-decoration: underline red;
+            font-size: 30px;
+            font-weight: bolder;
+            /* padding-left: 10px; */
+        }
+
+        .resume h1 {
+            text-decoration: underline red;
+        }
+
+        .resume h3 {
+            color: grey;
+        }
+
+        .resume p {
+            color: grey;
+        }
+
+        .resume-content {
+            display: grid;
+            grid-template-columns: auto auto;
+            text-align: start;
+            padding-left: 10px;
+            margin-bottom: 90px;
+
+        }
+
+        .service {
+            margin-left: 50px;
+            margin-right: 50px;
+            background-color: white;
+            margin-bottom: 80px;
+        }
+
+        .service h1 {
+            text-decoration: underline red;
+            /* padding-left: 20px; */
+        }
+
+        .all-ser {
+            display: grid;
+            grid-template-columns: auto auto auto auto;
+            padding: 10px;
+
+        }
+
+        .all-ser span {
+            font-size: 30px;
+        }
+
+        .ip {
+            border: 2px solid black;
+            /* margin-right: x; */
+            margin-left: 10px;
+            padding: 10px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 1s linear .3s;
+        }
+
+        .all-ser img {
+            margin-top: 40px;
+            color: white;
+        }
+
+        .ip:hover {
+            /* background-color: red; */
+            color: #f0a500;
+            /* transform: scaley(1.5); */
+
+        }
+
+        .sed {
+            border: 2px solid black;
+            margin-left: 10px;
+            padding: 10px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 1s linear .3s;
+        }
+
+        .sed:hover {
+            /* background-color: red; */
+            color: #f0a500;
+
+        }
+
+        .magni {
+            border: 2px solid black;
+            margin-right: 10px;
+            margin-left: 10px;
+            padding: 10px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 1s linear .3s;
+        }
+
+        .magni:hover {
+            /* background-color: red; */
+            color: #f0a500;
+        }
+
+        .nemo {
+            border: 2px solid black;
+            margin-right: 10px;
+            padding: 10px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 1s linear .3s;
+        }
+
+        .nemo:hover {
+            /* background-color: red; */
+            color: #f0a500;
+
+        }
+
+
+        .portfolios {
+            margin-left: 100px;
+            margin-right: 100px;
+        }
+
+        .portfolios h1 {
+            background-color: white;
+            /* text-decoration: underline solid red; */
+        }
+
+        .btn-card {
+            display: flex;
+            justify-content: center;
+        }
+
+        .all {
+            height: 40px;
+            width: 70px;
+            margin-right: 20px;
+            border-radius: 16px;
+            background-color: rgb(113, 20, 20);
+            color: white;
+        }
+
+        .app {
+            height: 40px;
+            width: 70px;
+            margin-right: 20px;
+            border-radius: 16px;
+        }
+
+        .Card {
+            height: 40px;
+            width: 70px;
+            margin-right: 20px;
+            border-radius: 16px;
+        }
+
+        .web {
+            height: 40px;
+            width: 70px;
+            margin-right: 20px;
+            border-radius: 16px;
+        }
+
+
+
+        .flex-1 {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            word-wrap: wrap;
+            justify-content: space-around;
+            margin-top: 200px;
+        }
+
+        .flex-2 {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            word-wrap: wrap;
+            justify-content: space-around;
+        }
+
+        .flex-3 {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            word-wrap: wrap;
+            justify-content: space-around;
+        }
+
+        .flex-4 {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            word-wrap: wrap;
+            justify-content: space-around;
+        }
+
+        .add-to-cart-1 {
+            border: none;
+            background-color: white;
+            display: flex;
+            position: absolute;
+            left: 250px;
+            bottom: 20px;
+            cursor: pointer;
+        }
+
+        .add-to-cart-2 {
+            border: none;
+            background-color: white;
+            display: flex;
+            position: absolute;
+            left: 350px;
+            bottom: 30px;
+            cursor: pointer;
+        }
+
+        .add-to-cart-3 {
+            border: none;
+            background-color: white;
+            display: flex;
+            position: absolute;
+            left: 230px;
+            bottom: 30px;
+            cursor: pointer;
+        }
+
+        .add-to-cart-4 {
+            border: none;
+            background-color: white;
+            display: flex;
+            position: absolute;
+            left: 230px;
+            bottom: 30px;
+            cursor: pointer;
+        }
+
+        .add-to-cart-5 {
+            border: none;
+            background-color: white;
+            display: flex;
+            position: absolute;
+            left: 550px;
+            bottom: 30px;
+            cursor: pointer;
+        }
+
+        .add-to-cart-6 {
+            border: none;
+            background-color: white;
+            display: flex;
+            position: absolute;
+            left: 550px;
+            bottom: 30px;
+        }
+
+        .add-to-cart-7 {
+            border: none;
+            background-color: white;
+            display: flex;
+            position: absolute;
+            left: 280px;
+            bottom: 30px;
+            cursor: pointer;
+        }
+
+        .img-1 {
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .imgpart-1 {
+            position: absolute;
+            width: 304px;
+            bottom: 27px;
+            opacity: 0;
+        }
+
+        .imgpart-1:hover {
+            background-color: white;
+            opacity: 0.90;
+        }
+
+
+
+        .img-2 {
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .imgpart-2 {
+            position: absolute;
+            width: 420px;
+            bottom: 35px;
+            opacity: 0;
+            background-color: white;
+            transition: all linear .5s;
+
+        }
+
+        .imgpart-2:hover {
+            background-color: white;
+            opacity: 0.80;
+
+
+        }
+
+        .img-3 {
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .imgpart-3 {
+            position: absolute;
+            width: 300px;
+            bottom: 30px;
+            left: 10px;
+            opacity: 0;
+            transition: all linear .5s;
+        }
+
+        .imgpart-3:hover {
+            background-color: white;
+            opacity: 0.90;
+        }
+
+        .img-4 {
+            position: relative;
+            padding-top: 20px;
+        }
+
+        .imgpart-4 {
+            position: absolute;
+            width: 300px;
+            bottom: 10px;
+            opacity: 0;
+            transition: all linear .5s;
+        }
+
+        .imgpart-4:hover {
+            background-color: white;
+            opacity: 0.90;
+        }
+
+        .img-5 {
+            position: relative;
+            padding-top: 40px;
+        }
+
+        .imgpart-5 {
+            position: absolute;
+            width: 615px;
+            top: 355px;
+            opacity: 0;
+            transition: all linear .5s;
+        }
+
+        .imgpart-5:hover {
+            background-color: white;
+            opacity: 0.90;
+        }
+
+        .img-6 {
+            position: relative;
+            padding-top: 60px;
+            size: 800px;
+        }
+
+        .imgpart-6 {
+            position: absolute;
+            width: 612px;
+            top: 310px;
+            opacity: 0;
+            transition: all linear .5s;
+        }
+
+        .imgpart-6:hover {
+            background-color: white;
+            opacity: 0.90;
+        }
+
+        .img-7 {
+            position: relative;
+            padding-top: 80px;
+        }
+
+        .imgpart-7 {
+            position: absolute;
+            width: 347px;
+            top: 295px;
+            opacity: 0;
+            transition: all linear .5s;
+        }
+
+        .imgpart-7:hover {
+            background-color: white;
+            opacity: 0.90;
+        }
+
+        .img-8 {
+            position: relative;
+            padding-top: 20px;
+        }
+
+        .imgpart-8 {
+            position: absolute;
+            width: 517px;
+            top: 438px;
+            opacity: 0;
+            transition: all linear .5s;
+        }
+
+        .imgpart-8:hover {
+            background-color: white;
+            opacity: 0.90;
+        }
+
+        .img-9 {
+            padding-top: 20px;
+            position: relative;
+            size: 300px;
+
+        }
+
+        .imgpart-9 {
+            position: absolute;
+            width: 515px;
+            top: 435px;
+            opacity: 0;
+            transition: all linear .5s;
+        }
+
+        .add-to-cart {
+            border: none;
+            background-color: white;
+            display: flex;
+            position: absolute;
+            left: 440px;
+            bottom: 30px;
+            cursor: pointer;
+            /* height: 20px; */
+            /* width: 20px; */
+
+        }
+
+        .imgpart-9:hover {
+            background-color: white;
+            opacity: 0.90;
+        }
+
+        .img-10 {
+            padding-top: 40px;
+            position: relative;
+            size: 250px;
+        }
+
+        .imgpart-10 {
+            position: absolute;
+            width: 515px;
+            top: 457px;
+            opacity: 0;
+            transition: all linear .5s;
+        }
+
+        .imgpart-10:hover {
+            background-color: white;
+            opacity: 0.90;
+        }
+
+        .img-11 {
+            padding-top: 40px;
+            position: relative;
+            size: 250px;
+        }
+
+        .imgpart-11 {
+            position: absolute;
+            width: 515px;
+            top: 457px;
+            opacity: 0;
+            transition: all linear .5s;
+        }
+
+        .imgpart-11:hover {
+            background-color: white;
+            opacity: 0.90;
+        }
+
+        .msg-box {
+            margin-top: 100px;
+            padding-top: 10px;
+            height: 500px;
+            margin-bottom: 20px;
+            background-color: white;
+            padding: 20px;
+        }
+
+        .msg-box h1 {
+            font-size: 40px;
+        }
+
+        .testimonials {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            bottom: 100px;
+        }
+
+        .testimonial {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            flex: 1;
+            min-width: 280px;
+            max-width: 320px;
+            text-align: center;
+        }
+
+        .testimonial p {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .testimonial img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            /* object-fit: cover; */
+            margin-bottom: 60px;
+        }
+
+        .testimonial h3 {
+            margin: 5px;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .testimonial span {
+            font-size: 14px;
+            color: #777;
+        }
+
+        .contact-section {
+            max-width: auto;
+            margin: 50px auto;
+            padding: 20px;
+            background: #fff;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        .contact-section h1 {
+            text-align: start;
+            margin-bottom: 10px;
+            font-size: 28px;
+            color: #333;
+            text-decoration: underline red;
+        }
+
+        .contact-section p {
+            text-align: start;
+            margin-bottom: 40px;
+            color: #666;
+        }
+
+        .contact-container {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info div {
+            margin-bottom: 20px;
+        }
+
+        .contact-info h4 {
+            margin: 0;
+            font-size: 18px;
+            color: #444;
+        }
+
+        .contact-info p {
+            margin: 5px 0 0;
+            color: #666;
+        }
+
+        .contact-form {
+            flex: 1;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 90%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .contact-form textarea {
+            resize: none;
+            height: 120px;
+        }
+
+        .contact-form button {
+            background: #e91e63;
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .contact-form button:hover {
+            background: #d81b60;
+        }
+    </style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Lonely</div>
+            <ul class="nav-links">
+                <li><a href="">Home</a></li>
+                <li><a href="">About</a></li>
+                <li><a href="">Services</a></li>
+                <li><a href="">Portfolio</a></li>
+                <li><a href="">Team</a></li>
+                <li><a href="">Dropdown</a></li>
+                <li><a href="">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="intro">
+            <h1>Hi, I'm HERO!</h1>
+            <p>I am a graphic designer living in New York.</p>
+        </div>
+    </section>
+    <div class="about">
+        <h2>About:</h2>
+        <p class="subtitle">
+            Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit
+        </p>
+    </div>
+    <div class="container">
+        <div class="about-img"><img
+                src="https://th.bing.com/th/id/OIP.98P6blECkZJEONOyF-NxJwAAAA?w=108&h=108&c=1&bgcl=876dd8&r=0&o=7&pid=ImgRC&rm=3"
+                alt=""></div>
+        <div class="ui-ux">
+            <h2>UI/UX Designer & Web Developer.</h2>
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
+                et
+                dolore magna aliqua.
+            </p>
+
+            <!-- Info Grid -->
+            <div class="info">
+
+                <div><b>Birthday:</b> 1 May 1995</div>
+                <div><b>Age:</b> 30</div>
+                <div><b>Website:</b> www.example.com</div>
+                <div><b>Degree:</b> Master</div>
+                <div><b>Phone:</b> +123 456 7890</div>
+                <div><b>Email:</b> email@example.com</div>
+                <div><b>City:</b> New York, USA</div>
+                <div><b>Freelance:</b> Available</div>
+            </div>
+
+            <p class="description">
+                Officiis eligendi itaque labore et dolorum mollitia officiis optio vero. Quisquam sunt adipisci
+                omnis et
+                ut.
+                Nulla accusantium dolor incidunt officia tempore. Et eius omnis. Cupiditate ut dicta maxime officiis
+                quidem
+                quia. Sed et consectetur qui quia repellendus itaque neque.
+            </p>
+        </div>
+    </div><br>
+    <div class="skills">
+        <h2>Skills:</h2>
+        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit.</p>
+        <div class="skill-container">
+            <div>
+                <div class="skill">
+                    <span>HTML</span>
+                    <div class="progress">
+                        <div class="progress-bar" style="width:100%;">100%</div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <span>PHP</span>
+                    <div class="progress">
+                        <div class="progress-bar" style="width:80%;">80%</div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <span>CSS</span>
+                    <div class="progress">
+                        <div class="progress-bar" style="width:90%;">90%</div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="skill">
+                    <span>WORDPRESS/CMS</span>
+                    <div class="progress">
+                        <div class="progress-bar" style="width:90%;">90%</div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <span>JAVASCRIPT</span>
+                    <div class="progress">
+                        <div class="progress-bar" style="width:75%;">75%</div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <span>PHOTOSHOP</span>
+                    <div class="progress">
+                        <div class="progress-bar" style="width:55%;">55%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div><br>
+    <div class="resume">
+        <span>Resume</span>
+        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+        <div class="resume-content">
+            <div class="summary">
+
+                <h1>sumary:</h1>
+
+                <h3>Brandon Johnson</h3>
+                <p>Innovative and deadline-driven Graphic Designer with 3+ years of experience designing and
+                    developing
+                </p>
+                <p> user-centered digital/print marketing material from initial concept to final, polished
+                    deliverable.
+                </p>
+                <ul>
+                    <li> Portland par 127,Orlando, FL</li>
+                    <li>(+123) 456-7891</li>
+                    <li>alice.barkley@example.com</li>
+                </ul>
+                </p>
+                <h1>Education:</h1>
+                <h3>Master of Fine Arts & Graphic Design: 2015 - 2016</h3>
+                <p>Rochester Institute of Technology, Rochester, NY</p>
+                <p>Qui deserunt veniam. Et sed aliquam labore tempore sed quisquam iusto autem sit. Ea vero
+                    voluptatum
+                    qui ut dignissimos deleniti nerada porti sand markend</p>
+                <h3>Bachelor of Fine Arts & Graphic Design: 2010 - 2014</h3>
+                <p>Rochester Institute of Technology, Rochester, NY</p>
+                <p>Quia nobis sequi est occaecati aut. Repudiandae et iusto quae reiciendis et quis Eius vel ratione
+                    eius unde vitae rerum voluptates asperiores voluptatem Earum molestiae consequatur neque etlon
+                    sader
+                    mart dila</p>
+
+            </div>
+            <div class="experience">
+                <h1>Professional experience:</h1>
+                <h3>Senior graphic design specialist: 2019 - Present</h3>
+                <p>Experion, New York, NY</p>
+                <ul>
+                    <li>Lead in the design, development, and implementation of the graphic, layout, and production
+                        communication materials</li>
+                    <li>Delegate tasks to the 7 members of the design team and provide counsel on all aspects of the
+                        project.</li>
+                    <li>Supervise the assessment of all graphic materials in order to ensure quality and accuracy of
+                        the
+                        design</li>
+                    <li>Oversee the efficient use of production project budgets ranging from $2,000 - $25,000</li>
+                </ul>
+                <h3>Graphic design specialist: 2017 - 2018</h3>
+                <p>Stepping Stone Advertising, New York, NY</p>
+                <ul>
+                    <li>Developed numerous marketing programs (logos, brochures,infographics, presentations, and
+                        advertisements).</li>
+                    <li>Managed up to 5 projects or tasks at a given time while under pressure</li>
+                    <li>Recommended and consulted with clients on the most appropriate graphic design</li>
+                    <li>Created 4+ design presentations and proposals a month for clients and account managers</li>
+                </ul>
+            </div>
+        </div>
+    </div><br>
+    <div class="service">
+        <h1>Services:</h1>
+        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+        <div class="all-ser">
+            <div class="ip">
+                <span><img src="icons8-cart-30.png" alt=""></span>
+                <h2>Lorem ipsum</h2>
+                <p>voluptatem deleniti atque corrupti</p>
+                <p>qoues dulores et quas molestias</p>
+                <p>excepturi</p>
+            </div>
+            <div class="sed">
+                <span><img src="icons8-cart-30.png" alt=""></span>
+                <h2>sed ut perspici</h2>
+                <p>voluptatem deleniti atque corrupti</p>
+                <p>qoues dulores et quas molestias</p>
+            </div>
+            <div class="magni">
+                <span><img src="icons8-cart-30.png" alt=""></span>
+                <h2>magni Dolores</h2>
+                <p>voluptatem deleniti atque corrupti</p>
+                <p>qoues dulores et quas molestias</p>
+            </div>
+            <div class="nemo">
+                <span><img src="icons8-cart-30.png" alt=""></span>
+                <h2>Nemo Enim</h2>
+                <p>voluptatem deleniti atque corrupti</p>
+                <p>qoues dulores et quas molestias</p>
+            </div>
+        </div>
+    </div>
+    <div class="ports" style="margin-left: 50px; margin-right: 50px;">
+        <div class="Portfolios">
+            <h1>Portfolio</h1>
+            <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+        </div>
+
+        <div class="btn-card">
+            <button class="all">All</button>
+            <button class="app">App</button>
+            <button class="Card">Card</button>
+            <button class="web">Web</button>
+        </div>
+        <div class="container-sm-fluid">
+            <div class="row justify-content-between">
+                <div class="col-sm position-relative">
+                    <img src="https://th.bing.com/th/id/OIP.78BhH3q2GhACAZffUu_6-gHaHa?w=304&h=304&c=7&r=0&o=7&pid=1.7&rm=3"
+                        alt="">
+                    <div class="col-sm position-absolute" style="opacity: 1;">
+                        <h4>APP-1</h4><span><button class="col"><img src="icons8-cart-30.png" alt=""></button></span>
+                        <p>lorem ipsum, dolor sit</p>
+                    </div>
+                </div>
+                <div class="col-sm position-relative">
+                    <img src="https://th.bing.com/th/id/OIP.NZp1gAFA3JvFbHdA-zBNdwHaD4?w=420&h=290&c=7&r=0&o=7&pid=1.7&rm=3"
+                        alt="">
+                    <div class="col-sm position-absolute opacity-1" >
+                        <h4>APP-1</h4>
+                        <span><button class="col"><img src="icons8-cart-30.png" alt=""></button></span>
+                        <p>lorem ipsum, dolor sit</p>
+                    </div>
+                </div>
+                <div class="col-sm position-relative">
+                    <img src="https://th.bing.com/th/id/OIP.d_4OafjbyZ3L97cxtOE51QHaEK?w=309&h=300&c=7&r=0&o=7&pid=1.7&rm=3"
+                        alt="">
+                    <div class="col-sm position-absolute opacity-hover-5" style="opacity: 1;">
+                        <h4>APP-1</h4><span><button class="col"><img src="icons8-cart-30.png" alt=""></button></span>
+                        <p>lorem ipsum, dolor sit</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row align-item-center">
+                <div class="col-sm " style="  padding-top: 40px;">
+                    <img src="https://th.bing.com/th/id/OIP.2PtEdB-91dxkcPPLWbX6qQHaHa?w=300&h=500&c=7&r=0&o=7&pid=1.7&rm=3"
+                        alt="">
+                    <div class="col-sm position-absolute" style="opacity: 1;">
+                        <h4>APP-1</h4><span><button class="col"><img src="icons8-cart-30.png" alt=""></button></span>
+                        <p>lorem ipsum, dolor sit</p>
+                    </div>
+                </div>
+                <div class="col-sm position-relative" style="padding-top: 40px;">
+                    <img src="https://content.pexels.com/aigc-bundle/images/864d06e2-0b69-4fb1-9822-c11af6937b2d.jpg" style="height: 400px; width: 400px;">
+                    <div class="col position-absolute" style="opacity: 1;">
+                        <h4>APP-1</h4><span><button class="col"><img src="icons8-cart-30.png" alt=""></button></span>
+                        <p>lorem ipsum, dolor sit</p>
+                    </div>
+                </div>
+                <div class="col-sm position-relative" style="  padding-top: 40px;">
+                    <img src="https://content.pexels.com/aigc-bundle/images/864d06e2-0b69-4fb1-9822-c11af6937b2d.jpg" style="height: 400px; width: 400px;"
+                        alt="">
+                    <div class="col position-absolute" style="opacity: 1;">
+                        <h4>APP-1</h4><span><button class="col"><img src="icons8-cart-30.png" alt=""></button></span>
+                        <p>lorem ipsum, dolor sit</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm position-relative" style="  padding-top: 40px;">
+                    <img src="https://images.pexels.com/photos/7310202/pexels-photo-7310202.jpeg?auto=compress&h=153&w=171&fit=crop&dpr=2" style="height: 400px; width: 400px;">
+                    <div class="col position-absolute" style="opacity: 1;">
+                        <h4>APP-1</h4><span><button class="col"><img src="icons8-cart-30.png" alt=""></button></span>
+                        <p>lorem ipsum, dolor sit</p>
+                    </div>
+                </div>
+                <div class="col-sm position-relative" style="  padding-top: 40px;">
+                    <img src="https://content.pexels.com/aigc-bundle/images/270c15d0-a370-4351-bdaf-48e81e2f92b6.jpg" style="height: 400px; width: 400px;">
+                    <div class="col position-absolute" style="opacity: 1;">
+                        <h4>APP-1</h4><span><button class="col"><img src="icons8-cart-30.png" alt=""></button></span>
+                        <p>lorem ipsum, dolor sit</p>
+                    </div>
+                </div>
+                <div class="col-sm position-relative" style="  padding-top: 40px;">
+                    <img src="https://content.pexels.com/aigc-bundle/images/1b5e0d6f-cbe3-4158-a73e-479865da04f9.jpg" style="height: 400px; width: 400px;">
+                    <div class="col position-absolute" style="opacity: 1;">
+                        <h4>APP-1</h4> <span><button class="col"><img src="icons8-cart-30.png" alt=""></button></span>
+                        <p>lorem ipsum, dolor sit</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm position-relative" >
+                    <img src="https://content.pexels.com/aigc-bundle/images/7b189f9e-fd23-4a17-9b22-b7a59db66249.jpg " style="height: 400px; width: 400px;">
+                    <div class="col position-absolute" style="opacity: 1;">
+                        <h4>APP-1</h4><span><button class="col"><img src="icons8-cart-30.png" alt=""></button></span>
+                        <p>lorem ipsum, dolor sit</p>
+                    </div>
+                </div>
+                <div class="col-sm position-relative">
+                    <img src="https://content.pexels.com/aigc-bundle/images/864d06e2-0b69-4fb1-9822-c11af6937b2d.jpg"
+                        alt="" style="height: 400px; width: 400px;">
+                    <div class="col position-absolute" style="opacity: 1;"> 
+                        <h4>APP-1</h4><span><button class="col"><img src="icons8-cart-30.png" alt=""></button></span>
+                        <p>lorem ipsum, dolor sit</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msg-box" style="margin-left: 50px; margin-right: 50px;">
+        <h1>Testimonials:</h1>
+        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+        <div class="testimonials">
+            <div class="testimonial">
+                <p>“Proin iaculis purus consequat sem cure dignissim donec porttitora entum suscipit rhoncus...”
+                </p>
+                <img src="https://th.bing.com/th/id/OIP.IGNf7GuQaCqz_RPq5wCkPgHaLH?w=121&h=182&c=7&r=0&o=7&pid=1.7&rm=3"
+                    alt="Saul Goodman">
+                <h3>Saul Goodman</h3>
+                <span>Ceo & Founder</span>
+            </div>
+
+            <div class="testimonial">
+                <p>“Export tempor illum tamen malis malis eram quae irure esse labore quem cillum quid malis...”
+                </p>
+                <img src="https://th.bing.com/th/id/OIP.IGNf7GuQaCqz_RPq5wCkPgHaLH?w=121&h=182&c=7&r=0&o=7&pid=1.7&rm=3"
+                    alt="Sara Wilsson">
+                <h3>Sara Wilsson</h3>
+                <span>Designer</span>
+            </div>
+
+            <div class="testimonial">
+                <p>“Enim nisi quem export duis labore cillum quae magna enim sint quorum nulla quem veniam...”
+                </p>
+                <img src="https://th.bing.com/th/id/OIP.IGNf7GuQaCqz_RPq5wCkPgHaLH?w=121&h=182&c=7&r=0&o=7&pid=1.7&rm=3"
+                    alt="Jena Karlis">
+                <h3>Jena Karlis</h3>
+                <span>Store Owner</span>
+            </div>
+        </div>
+    </div>
+    <section class="contact-section" style="margin-left: 50px; margin-right: 50px;">
+        <h1>Contact</h1>
+        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit.</p>
+
+        <div class="contact-container">
+            <!-- Left Side Contact Info -->
+            <div class="contact-info">
+                <div>
+                    <h4>📍 Address:</h4>
+                    <p>A108 Adam Street, New York, NY 535022</p>
+                </div>
+                <div>
+                    <h4>📞 Call Us:</h4>
+                    <p>+1 5589 55488 55</p>
+                </div>
+                <div>
+                    <h4>✉️ Email Us:</h4>
+                    <p>info@example.com</p>
+                </div>
+            </div>
+
+            <!-- Right Side Contact Form -->
+            <div class="contact-form">
+                <form>
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <input type="text" placeholder="Subject" required>
+                    <textarea placeholder="Message" required></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
